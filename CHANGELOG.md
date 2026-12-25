@@ -4,8 +4,6 @@
 
 ## [Unreleased]
 
-## [1.1.1] - 2026-12-25
-
 ### Changed
 
 - Updated the IntelliJ Platform target to 2026.3.2 and refreshed build dependencies.
@@ -93,8 +91,7 @@
 
 - Initial release.
 
-[Unreleased]: https://github.com/j-d-ha/Dark-Plus-Theme/compare/v1.1.1...HEAD
-[1.1.1]: https://github.com/j-d-ha/Dark-Plus-Theme/compare/v1.1.0...v1.1.1
+[Unreleased]: https://github.com/j-d-ha/Dark-Plus-Theme/compare/v1.1.0...HEAD
 [1.1.0]: https://github.com/j-d-ha/Dark-Plus-Theme/compare/v1.0.13...v1.1.0
 [1.0.13]: https://github.com/j-d-ha/Dark-Plus-Theme/compare/v1.0.12...v1.0.13
 [1.0.12]: https://github.com/j-d-ha/Dark-Plus-Theme/compare/v1.0.11...v1.0.12
