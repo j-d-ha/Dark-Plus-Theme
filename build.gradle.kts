@@ -150,7 +150,10 @@ changelog {
 kover { reports { total { xml { onCheck = true } } } }
 
 tasks {
-    wrapper { gradleVersion = providers.gradleProperty("gradleVersion").get() }
+    wrapper {
+        gradleVersion = providers.gradleProperty("gradleVersion").get()
+        distributionSha256Sum = providers.gradleProperty("gradleDistributionSha256Sum").get()
+    }
 
     publishPlugin { dependsOn(patchChangelog) }
 }
