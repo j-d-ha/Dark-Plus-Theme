@@ -3,7 +3,18 @@ import java.util.Properties
 import org.jetbrains.changelog.Changelog
 import org.jetbrains.changelog.markdownToHTML
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
-import org.jetbrains.intellij.platform.gradle.models.ProductRelease.Channel
+
+// Pin transitive build dependencies to patched versions from the active security advisories.
+buildscript {
+    configurations.classpath {
+        resolutionStrategy.force(
+            "com.fasterxml.jackson.core:jackson-core:2.21.7",
+            "com.fasterxml.jackson.core:jackson-databind:2.21.7",
+            "org.jsoup:jsoup:1.24.1",
+            "org.freemarker:freemarker:2.3.35",
+        )
+    }
+}
 
 // load .env file if it exists
 File(".env").takeIf(File::exists)?.let { Properties().apply { load(FileReader(it)) } }
@@ -41,10 +52,7 @@ dependencies {
     // IntelliJ Platform Gradle Plugin Dependencies Extension - read more:
     // https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin-dependencies-extension.html
     intellijPlatform {
-        create(
-            providers.gradleProperty("platformType"),
-            providers.gradleProperty("platformVersion"),
-        )
+        intellijIdea(providers.gradleProperty("platformVersion"))
 
         // Plugin Dependencies. Uses `platformBundledPlugins` property from the gradle.properties
         // file for bundled IntelliJ Platform plugins.
@@ -125,19 +133,8 @@ intellijPlatform {
 
     pluginVerification {
         ides {
-            val productReleases =
-                ProductReleasesValueSource { this.channels = listOf(Channel.RELEASE) }.get()
-
-            val reducedProductReleases =
-                if (productReleases.size > 2)
-                    listOf(productReleases.first(), productReleases.last())
-                else productReleases
-
-            reducedProductReleases.forEach { notation ->
-                val (type, version) = notation.split("-", limit = 2)
-                logger.info("Verifying plugin against $type $version")
-                create(type, version) { useInstaller = false }
-            }
+            create("IC", "2022.3") { useInstaller = false }
+            current()
         }
     }
 }
