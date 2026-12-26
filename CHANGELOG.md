@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Updated the IntelliJ Platform target to 2026.3.2 and refreshed build dependencies.
+
 ## [1.1.0] - 2025-11-04
 
 ### Added
